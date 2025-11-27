@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>La Fabrica del Grinch — Contacto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <img src="img/logo.jpg" alt="logo" class="logo">
+      <div>
+        <h1>La Fábrica del Grinch</h1>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="contacto.html" class="active">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container contact-layout">
+    <section class="contact-form">
+      <h2>Contáctanos</h2>
+      <form id="formContacto">
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" name="nombre" required>
+
+        <label for="correo">Correo electrónico</label>
+        <input type="email" id="correo" name="correo" required>
+
+        <label for="telefono">Teléfono</label>
+        <input type="tel" id="telefono" name="telefono">
+
+        <label for="asunto">Asunto</label>
+        <input type="text" id="asunto" name="asunto">
+
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="6"></textarea>
+
+        <button type="submit" class="btn">Enviar</button>
+      </form>
+
+      <div id="mensajeEstado" class="message-state" aria-live="polite"></div>
+      <h3>Mensajes enviados</h3>
+      <ul id="listaMensajes" class="lista-mensajes"></ul>
+    </section>
+
+    <aside class="sidebar">
+      <div class="hours">
+        <h4>Horarios de atención</h4>
+        <p>Lun - Vie: 09:00 - 18:00</p>
+        <p>Sáb: 10:00 - 14:00</p>
+      </div>
+
+      <div class="address">
+        <h4>Dirección</h4>
+        <p>Calle Ficticia 123, Ciudad Navideña</p>
+      </div>
+
+      <div class="whatsapp">
+        <h4>WhatsApp</h4>
+        <img src="img/icon_whatsapp.jpg" alt="WhatsApp">
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <p>© 2025 La Fábrica del Grinch – Creado por Ximena</p>
+    </div>
+    <div class="socials">
+      <img src="img/icon_facebook.jpg" alt="Facebook">
+      <img src="img/icon_instagram.jpg" alt="Instagram">
+      <img src="img/icon_tiktok.jpg" alt="TikTok">
+    </div>
+  </footer>
+
+  <script>
+  const form = document.getElementById('formContacto');
+  const estado = document.getElementById('mensajeEstado');
+  const lista = document.getElementById('listaMensajes');
+
+  // Cargar mensajes previamente guardados
+  document.addEventListener('DOMContentLoaded', () => {
+    mostrarMensajes();
+  });
+
+  // Guardar mensaje al enviar
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const nuevoMensaje = {
+      nombre: form.nombre.value,
+      correo: form.correo.value,
+      telefono: form.telefono.value,
+      asunto: form.asunto.value,
+      mensaje: form.mensaje.value,
+      fecha: new Date().toLocaleString()
+    };
+
+    // Obtener mensajes anteriores
+    const mensajes = JSON.parse(localStorage.getItem('grinch_mensajes') || '[]');
+
+    // Agregar el nuevo
+    mensajes.unshift(nuevoMensaje);
+
+    // Guardar otra vez
+    localStorage.setItem('grinch_mensajes', JSON.stringify(mensajes));
+
+    estado.textContent = 'Mensaje guardado correctamente.';
+    form.reset();
+
+    mostrarMensajes();
+  });
+
+  // Mostrar mensajes en pantalla
+  function mostrarMensajes() {
+    const mensajes = JSON.parse(localStorage.getItem('grinch_mensajes') || '[]');
+    lista.innerHTML = '';
+
+    if (mensajes.length === 0) {
+      lista.innerHTML = '<li>No hay mensajes guardados aún.</li>';
+      return;
+    }
+
+    mensajes.forEach((m) => {
+      const li = document.createElement('li');
+      li.className = 'mensaje-card';
+      li.innerHTML = `
+        <strong>${m.nombre}</strong> <br>
+        <small>${m.correo} — ${m.fecha}</small>
+        <p><strong>Asunto:</strong> ${m.asunto || "Sin asunto"}</p>
+        <p>${m.mensaje}</p>
+        <hr>
+      `;
+      lista.appendChild(li);
+    });
+  }
+</script>
+
+</body>
+</html>
